@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-24
+
+Scroll down works on the iPad again, in Safari and on the home screen.
+
+### Fixed
+
+- The grown-ups journal was cut off. A finger or a trackpad did nothing, because the page is fixed and the journal had nowhere to scroll. The journal now slides, so the spell list and the chapters are reachable on an iPad and a phone.
+- The colouring sheets below the fold were cut off the same way. The sheet list scrolls, and the title stays where it is.
+- What's new, the story shelf, a long story page, and a tall note scroll inside their own cards. A spell on the mat, the map, the shops, the mirror, and the witch's house still fit on one screen.
+- The home-screen app looks for version 1.4.4. When it finds it, the golden Update button reloads the new spell. Flowers, crystals, and pictures stay.
+
+### For Aida
+
+- You can slide down to see the rest of a long page.
+- The spells still fit on the screen.
+
 ## [1.4.3] - 2026-10-19
 
 Today's adventure is a story you can read aloud, and the words match the picture.
@@ -232,6 +248,7 @@ The garden as Aida first played it: painted places, a way home, a shop, and a no
 
 - The garden is painted, the shop is open, and you can tell us what you think.
 
+[1.4.4]: https://github.com/gulcin/spell-garden/releases/tag/v1.4.4
 [1.4.3]: https://github.com/gulcin/spell-garden/releases/tag/v1.4.3
 [1.4.2]: https://github.com/gulcin/spell-garden/releases/tag/v1.4.2
 [1.4.1]: https://github.com/gulcin/spell-garden/releases/tag/v1.4.1

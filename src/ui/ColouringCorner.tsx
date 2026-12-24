@@ -145,45 +145,47 @@ function ColourLobby({
       </header>
       <TalkDock progress={progress} update={update} placeId="colouring-nook" />
       {onOpenBook ? <PlaceBookButton placeId="colouring-nook" books={books} onOpen={onOpenBook} /> : null}
-      <p className="colour-intro">
-        A quiet table in the tower. Colour a page if you like. Nothing is marked, and you can stop whenever you want.
-      </p>
-      <h2 className="sheet-group">Witch sheets</h2>
-      <div className="sheet-grid">
-        {SHEETS.filter((sheet) => sheet.kind === 'picture').map((sheet) => (
-          <button key={sheet.id} type="button" className="sheet-card" data-testid={`sheet-${sheet.id}`} onClick={() => onOpen(sheet.id)}>
-            <SheetThumb id={sheet.id} />
-            <strong>{sheet.title}</strong>
-            <span>{sheet.blurb}</span>
-          </button>
-        ))}
-      </div>
-      <h2 className="sheet-group">Blank pages</h2>
-      <div className="sheet-grid">
-        {SHEETS.filter((sheet) => sheet.kind === 'blank').map((sheet) => (
-          <button key={sheet.id} type="button" className="sheet-card" data-testid={`sheet-${sheet.id}`} onClick={() => onOpen(sheet.id)}>
-            <SheetThumb id={sheet.id} />
-            <strong>{sheet.title}</strong>
-            <span>{sheet.blurb}</span>
-          </button>
-        ))}
-      </div>
-      {saved.length > 0 ? (
-        <div className="picture-row" data-testid="colour-gallery">
-          <h2>Your pictures</h2>
-          <div className="sheet-grid">
-            {saved.map((row) => {
-              const sheet = sheetById(row.sheetId);
-              return (
-                <button key={row.sheetId} type="button" className="sheet-card" onClick={() => onOpen(row.sheetId)}>
-                  {previews[row.sheetId] ? <img src={previews[row.sheetId]} alt="" /> : <SheetThumb id={row.sheetId} />}
-                  <strong>{sheet?.title ?? 'A picture'}</strong>
-                </button>
-              );
-            })}
-          </div>
+      <div className="colour-sheets" data-testid="colour-sheets">
+        <p className="colour-intro">
+          A quiet table in the tower. Colour a page if you like. Nothing is marked, and you can stop whenever you want.
+        </p>
+        <h2 className="sheet-group">Witch sheets</h2>
+        <div className="sheet-grid">
+          {SHEETS.filter((sheet) => sheet.kind === 'picture').map((sheet) => (
+            <button key={sheet.id} type="button" className="sheet-card" data-testid={`sheet-${sheet.id}`} onClick={() => onOpen(sheet.id)}>
+              <SheetThumb id={sheet.id} />
+              <strong>{sheet.title}</strong>
+              <span>{sheet.blurb}</span>
+            </button>
+          ))}
         </div>
-      ) : null}
+        <h2 className="sheet-group">Blank pages</h2>
+        <div className="sheet-grid">
+          {SHEETS.filter((sheet) => sheet.kind === 'blank').map((sheet) => (
+            <button key={sheet.id} type="button" className="sheet-card" data-testid={`sheet-${sheet.id}`} onClick={() => onOpen(sheet.id)}>
+              <SheetThumb id={sheet.id} />
+              <strong>{sheet.title}</strong>
+              <span>{sheet.blurb}</span>
+            </button>
+          ))}
+        </div>
+        {saved.length > 0 ? (
+          <div className="picture-row" data-testid="colour-gallery">
+            <h2>Your pictures</h2>
+            <div className="sheet-grid">
+              {saved.map((row) => {
+                const sheet = sheetById(row.sheetId);
+                return (
+                  <button key={row.sheetId} type="button" className="sheet-card" onClick={() => onOpen(row.sheetId)}>
+                    {previews[row.sheetId] ? <img src={previews[row.sheetId]} alt="" /> : <SheetThumb id={row.sheetId} />}
+                    <strong>{sheet?.title ?? 'A picture'}</strong>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }
