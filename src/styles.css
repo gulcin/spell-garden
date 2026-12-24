@@ -36,6 +36,8 @@ html {
   height: var(--app-h, 100svh);
   max-height: var(--app-h, 100svh);
   overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   font-size: 17px;
@@ -53,6 +55,8 @@ body, #root {
 body {
   margin: 0;
   overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
   background: transparent;
   position: fixed;
   top: 0;
@@ -70,7 +74,7 @@ body::before {
   mix-blend-mode: multiply;
   z-index: 0;
 }
-#root { display: flex; flex-direction: column; position: relative; z-index: 1; overflow: hidden; }
+#root { display: flex; flex-direction: column; position: relative; z-index: 1; overflow: hidden; overflow: clip; overscroll-behavior: none; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.3em; }
@@ -91,6 +95,8 @@ code { font-size: 0.86em; background: #fff; padding: 0.1em 0.35em; border-radius
   min-height: 0;
   max-height: 100%;
   overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
   position: relative;
   padding:
     calc(8px + env(safe-area-inset-top, 0px))
@@ -268,7 +274,8 @@ code { font-size: 0.86em; background: #fff; padding: 0.1em 0.35em; border-radius
   border: 1px solid rgba(255, 255, 255, 0.7);
 }
 .story { max-width: 640px; margin: auto; max-height: 100%; overflow: auto; }
-.journal, .garden, .about { flex: 1; min-height: 0; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+.journal, .garden, .about { flex: 1 1 0; min-height: 0; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+.journal, .about { overflow-x: hidden; overflow-y: auto; }
 
 .home { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 8px; justify-content: space-between; }
 .hero { position: relative; display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
@@ -1844,7 +1851,8 @@ code { font-size: 0.86em; background: #fff; padding: 0.1em 0.35em; border-radius
 .story-words {
   height: 100%;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   display: flex;
   align-items: flex-start;
   background:
@@ -2472,3 +2480,40 @@ code { font-size: 0.86em; background: #fff; padding: 0.1em 0.35em; border-radius
 }
 .shop:not(.pet-shop):has(.pay-till) > .shopkeeper-row,
 .shop:not(.pet-shop):has(.pay-till) > .shop-mirror-preview { display: none; }
+
+/* The page stays still (Safari's toolbar must not drag the garden).
+   A finger, a trackpad, and the wheel move only these regions.
+   A spell, the map, a shop shelf, the mirror, and the witch's house stay one screen. */
+.journal,
+.about,
+.colour-sheets,
+.whats-new,
+.spell-list,
+.shelf-room,
+.tell-sheet,
+.talk-card,
+.story,
+.story-offer,
+.quest .panel.story,
+.quest .panel.demo,
+.quest .panel.walk,
+.book-layer,
+.story-words,
+.colour-tools,
+.house-papers {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+}
+.colour-sheets {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+.story.place-scene,
+.story-offer.place-scene {
+  overflow-x: hidden;
+  overflow-y: auto;
+}

@@ -145,7 +145,7 @@ async function layout(page) {
     if (root && root.scrollHeight > root.clientHeight + 2) problems.push(`app scrolls ${root.scrollHeight}>${root.clientHeight}`);
     const scrolling = document.scrollingElement;
     if (scrolling && scrolling.scrollHeight > scrolling.clientHeight + 2) problems.push(`page scrolls ${scrolling.scrollHeight}>${scrolling.clientHeight}`);
-    for (const node of document.querySelectorAll('.board, .play, .quest, .garden, .shop, .home, .journal, .colour-app, .story-reader, .witch-house, .tell-sheet, .wardrobe, [data-testid="wardrobe-grid"]')) {
+    for (const node of document.querySelectorAll('.board, .play, .quest, .garden, .shop, .home, .colour-app, .story-reader, .witch-house, .wardrobe, [data-testid="wardrobe-grid"]')) {
       if (node.scrollHeight > node.clientHeight + 2) problems.push(`inner scroll .${node.className.toString().split(' ')[0]} ${node.scrollHeight}>${node.clientHeight}`);
     }
     for (const node of document.querySelectorAll('h1, h2, p, button, .spell-row, .prompt')) {
@@ -162,6 +162,8 @@ async function layout(page) {
       if (rect.width < 2 || rect.height < 2) continue;
       // Furniture in the room is a layered picture, so one piece may sit over another.
       if (node.classList.contains('house-piece')) continue;
+      const scroller = node.closest('.journal, .about, .colour-sheets, .whats-new, .shelf-room, .story-words, .tell-sheet, .talk-card, .spell-list, .book-layer, .house-papers, .story-offer');
+      if (scroller instanceof HTMLElement && (scroller.scrollHeight > scroller.clientHeight + 2 || scroller.scrollWidth > scroller.clientWidth + 2)) continue;
       if (rect.top < -1 || rect.left < -1 || rect.bottom > window.innerHeight + 1 || rect.right > window.innerWidth + 1) {
         problems.push(`offscreen ${(node.getAttribute('data-testid') || node.textContent || '').trim().slice(0, 32)}`);
         continue;
@@ -633,7 +635,7 @@ async function main() {
   if (!notes.includes('The robe was sitting')) record('grown-ups notes', 'still broken', notes.slice(0, 160));
   else record('grown-ups notes', 'pass');
   const stamp = await page.locator('[data-testid="app-version"]').innerText();
-  if (!stamp.includes('Version 1.4.3 (')) record('grown-ups version', 'still broken', stamp);
+  if (!stamp.includes('Version 1.4.4 (')) record('grown-ups version', 'still broken', stamp);
   else record('grown-ups version', 'pass', stamp.trim());
   await page.locator('[data-testid="whats-new"]').click();
   await page.waitForSelector('[data-testid="whats-new-screen"]');

@@ -1,7 +1,7 @@
 {
   "name": "prague-spell-garden",
   "private": true,
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "A gentle, touch-first wizard-apprentice maths garden for Aida, built on the Marble Skill Taxonomy.",
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "test": "vitest run",
     "sanity": "node e2e/sanity.mjs",
     "fit": "node e2e/fit.mjs",
+    "scroll": "node e2e/scroll-ipad.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
